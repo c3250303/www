@@ -14,8 +14,21 @@
 <div id="message" class="answer">ここに結果が表示されます。</div>
 
 <script>
+    function check(num) {
+        for (let j = 1; j <= 10; j++){
+            if (num % j !== 0){
+                return false;
+            }
+        }
+        return true;
+    }
     function show() {
-        let anser = [];
+        for (let i = 1; i <= 10000; i++){
+            if (check(i)){
+                document.getElementById("message").textContent = "答えは" + i + "です。";
+                break;
+            }
+        }
     }
 </script>
 
