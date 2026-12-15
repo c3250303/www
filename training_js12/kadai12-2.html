@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<title>関数の戻り値</title>
+<style>
+.answer {
+    width: 300px;
+    margin-left: 0;
+    margin-right: auto;
+    padding: 15px;
+    background-color:orange;
+}
+</style>
+</head>
+
+<body>
+<h1>1～Nで割り切れる最小の数</h1>
+<p>1からNまでのすべての整数で割り切れる最小の正の整数を求めます。</p>
+<p>上限N（1～12の整数）</p><input type="number" id="max" value="10" min="1" max="12">
+<button onclick="show()">結果を見る</button>
+<div id="message" class="answer">ここに結果が表示されます。</div>
+
+<script>
+    function check(num, max) {
+        for (let j = 1; j <= max; j++){
+            if (num % j !== 0){
+                return false;
+            }
+        }
+        return true;
+    }
+    function show() {
+        let max = document.getElementById("max").value;
+        if (max === "" || !Number.isInteger(Number(max)) || Number(max) < 1 || Number(max) > 12){
+            document.getElementById("message").textContent = "1～12の整数を入力してください。";
+            return;
+        }
+        max = Number(max);
+        for (let i = max; ; i += max){
+            if (check(i, max)){
+                document.getElementById("message").textContent = "1～" + max + "のすべてで割り切れる最小の数は" + i + "です。";
+                break;
+            }
+        }
+    }
+</script>
+
+</body>
+
+</html>
