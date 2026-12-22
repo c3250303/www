@@ -55,11 +55,36 @@
 <body>
 
 <script>
-    const order = [
+    const menu = [
         {name: "フルーツワッフル", price: 600, discount: true},
         {name: "レモンソーダ", price: 300, discount: true},
         {name: "しろくまコースター", price: 400, discount: false}
-    ]
+    ];
+
+    let orders = [0,0,0];
+
+    function check(quantity){
+        if(quantity === "" || quantity === null){
+            return false;
+        }
+        const number = Number(quantity);
+        if (!Number.isInteger(number)){
+            return false;
+        }
+        if (number < 1 || number > 99){
+            return false;
+        }
+        return true;
+    }
+
+    function calculate(){
+        let subtotal = 0;
+        let discountSubtotal 0;
+    }
+
+    for(let i = 0; i < products.length; i++){
+        const amount = products[i].price * orders[i];
+    }
 </script>
 
 </body>
