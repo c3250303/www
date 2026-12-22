@@ -25,18 +25,33 @@
     <p id="error"></p>
 </div>
 <div class="list">
-    <label for="list">注文一覧</label>
+    <h2>注文一覧</h2>
     <table>
-        <tr>
-            <th>商品名</th>
-            <th>単価</th>
-            <th>数量</th>
-            <th>小計</th>
-            <th>操作</th>
-        </tr>
+        <thead>
+            <tr>
+                <th>商品名</th>
+                <th>単価</th>
+                <th>数量</th>
+                <th>小計</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody id="orderList">
+        </tbody>
     </table>
 </div>
-<div class="">
+<div class="cash">
+    <h2>お会計</h2>
+    <div class="total">
+        割引対象小計<span id="discountSubtotal">0</span>円<br>
+        注文小計<span id="subtotal">0</span>円<br>
+        値引き額<span id="discount">0</span>円
+    </div>
+    <div class="payment">
+        <h2>支払額<span id="payment">0</span>円</h2>
+    </div>
+</div>
+    
 </div>
 <body>
 
